@@ -132,38 +132,6 @@ body {
   gap: 2rem;
 }
 
-/* ==================== 제한 시간 바 ==================== */
-.time-limit-container {
-  position: absolute;
-  top: 120px;
-  width: 80%;
-  max-width: 400px;
-}
-
-.time-limit-bar {
-  width: 100%;
-  height: 8px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
-  overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.time-limit-progress {
-  height: 100%;
-  background: linear-gradient(90deg, #00ff00, #ffff00, #ff6600, #ff0000);
-  transition: width 0.1s linear;
-  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
-}
-
-.time-limit-text {
-  margin-top: 0.5rem;
-  color: white;
-  font-size: 0.9rem;
-  text-align: center;
-  font-weight: bold;
-}
-
 /* ==================== 강아지 ==================== */
 .pet {
   position: relative;
@@ -187,42 +155,6 @@ body {
   align-items: center;
   justify-content: center;
   filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-}
-
-.pet-mood {
-  position: absolute;
-  font-size: 3rem;
-  top: -2rem;
-  animation: pop-in 0.3s ease;
-}
-
-/* 강아지 상태별 스타일 */
-.pet-idle .pet-emoji {
-  animation: idle 2s infinite;
-}
-
-.pet-happy .pet-emoji {
-  animation: bounce 0.4s infinite;
-  transform: scale(1.1);
-}
-
-.pet-happy.stroking {
-  cursor: grabbing;
-}
-
-.pet-nervous .pet-emoji {
-  animation: shake 0.5s infinite;
-}
-
-.pet-angry .pet-emoji {
-  animation: shake 0.3s infinite;
-  filter: drop-shadow(0 4px 6px rgba(255, 0, 0, 0.5));
-}
-
-.pet-jumpscare .pet-emoji {
-  animation: jumpscare 0.6s ease-out;
-  transform: scale(1.5);
-  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.8));
 }
 
 /* ==================== 손 지시 ==================== */
@@ -303,7 +235,6 @@ body {
   text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
 }
 
-/* ==================== 버튼 ==================== */
 .btn {
   padding: 1rem 2.5rem;
   font-size: 1.1rem;
@@ -333,9 +264,6 @@ body {
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
 }
 
-/* ==================== 애니메이션 ==================== */
-
-/* 튀는 애니메이션 */
 @keyframes bounce {
   0%, 100% {
     transform: translateY(0);
@@ -345,7 +273,6 @@ body {
   }
 }
 
-/* 떠다니는 애니메이션 */
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
@@ -355,7 +282,6 @@ body {
   }
 }
 
-/* 흔드는 애니메이션 */
 @keyframes shake {
   0%, 100% {
     transform: translateX(0);
@@ -368,44 +294,6 @@ body {
   }
 }
 
-/* 유휴 상태 애니메이션 */
-@keyframes idle {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-5px) rotate(2deg);
-  }
-}
-
-/* 점프스케어 애니메이션 */
-@keyframes jumpscare {
-  0% {
-    transform: scale(0.5);
-    opacity: 0;
-  }
-  50% {
-    transform: scale(1.8);
-  }
-  100% {
-    transform: scale(1.5);
-    opacity: 1;
-  }
-}
-
-/* 팝인 애니메이션 */
-@keyframes pop-in {
-  0% {
-    transform: scale(0);
-    opacity: 0;
-  }
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-}
-
-/* 텍스트 튀는 애니메이션 */
 @keyframes bounce-text {
   0%, 100% {
     transform: translateY(0);
@@ -415,7 +303,6 @@ body {
   }
 }
 
-/* 게임오버 흔들림 */
 @keyframes gameOverShake {
   0%, 100% {
     transform: rotate(0deg) scale(1);
@@ -428,7 +315,6 @@ body {
   }
 }
 
-/* 빨간 플래시 */
 @keyframes redFlash {
   0% {
     opacity: 1;
@@ -438,7 +324,6 @@ body {
   }
 }
 
-/* 펄스 애니메이션 */
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
@@ -450,7 +335,6 @@ body {
   }
 }
 
-/* ==================== 반응형 디자인 ==================== */
 @media (max-width: 768px) {
   .game-title {
     font-size: 2.5rem;
@@ -484,48 +368,6 @@ body {
     gap: 1.5rem;
     padding: 0.8rem 1.5rem;
   }
-
-  .score-label {
-    font-size: 0.8rem;
-  }
-
-  .score-value {
-    font-size: 1.5rem;
-  }
-
-  .time-limit-container {
-    width: 90%;
-    top: 100px;
-  }
-
-  .gameover-emoji {
-    font-size: 4rem;
-  }
-
-  .gameover-title {
-    font-size: 2rem;
-  }
-
-  .gameover-stats {
-    gap: 1rem;
-  }
-
-  .stat-item {
-    padding: 1rem 1.5rem;
-  }
-
-  .stat-value {
-    font-size: 1.8rem;
-  }
-
-  .btn {
-    padding: 0.8rem 2rem;
-    font-size: 1rem;
-  }
-
-  .hand-hint {
-    font-size: 1.5rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -542,6 +384,13 @@ body {
     max-width: 90%;
   }
 
+  .pet {
+    width: 90vw;
+    max-width: 240px;
+    height: 90vw;
+    max-height: 240px;
+  }
+
   .pet-emoji {
     font-size: 5rem;
   }
@@ -554,23 +403,6 @@ body {
 
   .score-value {
     font-size: 1.3rem;
-  }
-
-  .time-limit-container {
-    width: 95%;
-    top: 90px;
-  }
-
-  .time-limit-text {
-    font-size: 0.8rem;
-  }
-
-  .gameover-title {
-    font-size: 1.5rem;
-  }
-
-  .new-record {
-    font-size: 1.2rem;
   }
 
   .btn {

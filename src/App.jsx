@@ -24,6 +24,7 @@ export default function App() {
   const [highScore, setHighScore] = useState(0) // 최고 기록
   const [currentStopTime, setCurrentStopTime] = useState(0) // 현재 멈춘 시간
   const [timeLimit, setTimeLimit] = useState(0) // 현재 랜덤 제한 시간
+  const [showHint, setShowHint] = useState(false) // 처음 한 번만 힌트 표시
   
   // 참조값 (리렌더링 영향 없음)
   const isStroking = useRef(false) // 현재 쓰다듬는 중인지
@@ -36,7 +37,7 @@ export default function App() {
   useEffect(() => {
     const savedHighScore = localStorage.getItem('dogGameHighScore')
     if (savedHighScore) {
-      setHighScore(parseInt(savedHighScore))
+      setHighScore(parseFloat(savedHighScore))
     }
   }, [])
 
@@ -73,6 +74,7 @@ export default function App() {
     setCurrentStopTime(0)
     currentStopTimeRef.current = 0
     setTimeLimit(generateTimeLimit())
+    setShowHint(true)
     isStroking.current = false
     sessionStartedRef.current = true
     playPetSound()
@@ -87,7 +89,7 @@ export default function App() {
     if (score + currentStopTimeRef.current > highScore) {
       const finalScore = score + currentStopTimeRef.current
       setHighScore(finalScore)
-      localStorage.setItem('dogGameHighScore', finalScore.toString())
+      localStorage.setItem('dogGameHighScore', finalScore.toFixed(1))
     }
     
     playJumpScareSound()
@@ -113,7 +115,12 @@ export default function App() {
       clientY >= rect.top &&
       clientY <= rect.bottom
     ) {
-      // 멈춘 시간을 누적 점수에 더하기 (정확한 반올림)
+      // 최초 터치 후 힌트 숨김
+      if (showHint) {
+        setShowHint(false)
+      }
+
+      // 멈춘 시간을 누적 점수에 더하기
       if (currentStopTimeRef.current > 0) {
         const roundedStopTime = Math.round(currentStopTimeRef.current * 10) / 10
         setScore((prev) => prev + roundedStopTime)
@@ -224,8 +231,6 @@ export default function App() {
     }
   }, [gameState])
 
-
-
   // ==================== UI 렌더링 ====================
 
   return (
@@ -272,12 +277,13 @@ export default function App() {
               className={`pet pet-${petState} ${
                 isStroking.current ? 'stroking' : ''
               }`}
+              draggable="false"
             >
               <div className="pet-emoji">🐶</div>
             </div>
 
             {/* 손 커서 지시 */}
-            {!isStroking.current && petState !== 'angry' && (
+            {!isStroking.current && showHint && (
               <div className="hand-hint">
                 👆 여기를 쓰다듬어줘!
               </div>
@@ -312,13 +318,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      {/* 손 이모지 커서 */}
-      <style>{`
-        body {
-          cursor: ${isStroking.current ? '👆' : 'auto'};
-        }
-      `}</style>
     </div>
   )
 }
