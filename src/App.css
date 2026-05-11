@@ -1,0 +1,566 @@
+/* ==================== 기본 스타일 ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+/* ==================== App 레이아웃 ==================== */
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  font-family: 'Arial', sans-serif;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.screen-content {
+  text-align: center;
+  z-index: 10;
+}
+
+/* ==================== 시작 화면 ==================== */
+.start-screen {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.game-title {
+  font-size: 4rem;
+  margin-bottom: 0.5rem;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  animation: bounce 0.8s infinite;
+}
+
+.game-subtitle {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 2rem;
+}
+
+.start-pet-emoji {
+  font-size: 8rem;
+  margin: 2rem 0;
+  animation: float 3s infinite;
+}
+
+.instructions {
+  color: white;
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 500px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ==================== 게임 화면 ==================== */
+.game-screen {
+  background: linear-gradient(180deg, #2d3436 0%, #636e72 100%);
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-header {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+}
+
+.score-display {
+  display: flex;
+  gap: 3rem;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1rem 2rem;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.score-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 0.3rem;
+}
+
+.score-value {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #ffd700;
+  font-family: 'Courier New', monospace;
+}
+
+.game-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  position: relative;
+  gap: 2rem;
+}
+
+/* ==================== 제한 시간 바 ==================== */
+.time-limit-container {
+  position: absolute;
+  top: 120px;
+  width: 80%;
+  max-width: 400px;
+}
+
+.time-limit-bar {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.time-limit-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #00ff00, #ffff00, #ff6600, #ff0000);
+  transition: width 0.1s linear;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.time-limit-text {
+  margin-top: 0.5rem;
+  color: white;
+  font-size: 0.9rem;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* ==================== 강아지 ==================== */
+.pet {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+.pet-emoji {
+  font-size: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.pet-mood {
+  position: absolute;
+  font-size: 3rem;
+  top: -2rem;
+  animation: pop-in 0.3s ease;
+}
+
+/* 강아지 상태별 스타일 */
+.pet-idle .pet-emoji {
+  animation: idle 2s infinite;
+}
+
+.pet-happy .pet-emoji {
+  animation: bounce 0.4s infinite;
+  transform: scale(1.1);
+}
+
+.pet-happy.stroking {
+  cursor: grabbing;
+}
+
+.pet-nervous .pet-emoji {
+  animation: shake 0.5s infinite;
+}
+
+.pet-angry .pet-emoji {
+  animation: shake 0.3s infinite;
+  filter: drop-shadow(0 4px 6px rgba(255, 0, 0, 0.5));
+}
+
+.pet-jumpscare .pet-emoji {
+  animation: jumpscare 0.6s ease-out;
+  transform: scale(1.5);
+  filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.8));
+}
+
+/* ==================== 손 지시 ==================== */
+.hand-hint {
+  position: absolute;
+  font-size: 2rem;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+  animation: bounce-text 1s infinite;
+  pointer-events: none;
+}
+
+/* ==================== 게임 오버 화면 ==================== */
+.game-over-screen {
+  background: linear-gradient(180deg, #2d3436 0%, #636e72 100%);
+  animation: gameOverShake 0.6s;
+}
+
+.jumpscare-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 0, 0, 0.3);
+  animation: redFlash 0.6s;
+  z-index: 5;
+}
+
+.gameover-emoji {
+  font-size: 6rem;
+  margin-bottom: 1rem;
+  animation: shake 0.5s;
+}
+
+.gameover-title {
+  font-size: 3rem;
+  color: #ff6b6b;
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.gameover-stats {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  background: rgba(0, 0, 0, 0.3);
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  backdrop-filter: blur(10px);
+}
+
+.stat-label {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  color: #ffd700;
+  font-size: 2.5rem;
+  font-weight: bold;
+  font-family: 'Courier New', monospace;
+}
+
+.new-record {
+  color: #00ff00;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  animation: pulse 0.8s infinite;
+  text-shadow: 0 0 10px rgba(0, 255, 0, 0.5);
+}
+
+/* ==================== 버튼 ==================== */
+.btn {
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+  color: #333;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(135deg, #ffed4e 0%, #ffd700 100%);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* ==================== 애니메이션 ==================== */
+
+/* 튀는 애니메이션 */
+@keyframes bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* 떠다니는 애니메이션 */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-30px);
+  }
+}
+
+/* 흔드는 애니메이션 */
+@keyframes shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-10px);
+  }
+  75% {
+    transform: translateX(10px);
+  }
+}
+
+/* 유휴 상태 애니메이션 */
+@keyframes idle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+
+/* 점프스케어 애니메이션 */
+@keyframes jumpscare {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.8);
+  }
+  100% {
+    transform: scale(1.5);
+    opacity: 1;
+  }
+}
+
+/* 팝인 애니메이션 */
+@keyframes pop-in {
+  0% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* 텍스트 튀는 애니메이션 */
+@keyframes bounce-text {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+/* 게임오버 흔들림 */
+@keyframes gameOverShake {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  25% {
+    transform: rotate(-2deg) scale(1.02);
+  }
+  75% {
+    transform: rotate(2deg) scale(1.02);
+  }
+}
+
+/* 빨간 플래시 */
+@keyframes redFlash {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 펄스 애니메이션 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+/* ==================== 반응형 디자인 ==================== */
+@media (max-width: 768px) {
+  .game-title {
+    font-size: 2.5rem;
+  }
+
+  .game-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .start-pet-emoji {
+    font-size: 5rem;
+  }
+
+  .instructions {
+    font-size: 1rem;
+  }
+
+  .pet-emoji {
+    font-size: 7rem;
+  }
+
+  .score-display {
+    gap: 1.5rem;
+    padding: 0.8rem 1.5rem;
+  }
+
+  .score-label {
+    font-size: 0.8rem;
+  }
+
+  .score-value {
+    font-size: 1.5rem;
+  }
+
+  .time-limit-container {
+    width: 90%;
+    top: 100px;
+  }
+
+  .gameover-emoji {
+    font-size: 4rem;
+  }
+
+  .gameover-title {
+    font-size: 2rem;
+  }
+
+  .gameover-stats {
+    gap: 1rem;
+  }
+
+  .stat-item {
+    padding: 1rem 1.5rem;
+  }
+
+  .stat-value {
+    font-size: 1.8rem;
+  }
+
+  .btn {
+    padding: 0.8rem 2rem;
+    font-size: 1rem;
+  }
+
+  .hand-hint {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .game-title {
+    font-size: 2rem;
+  }
+
+  .start-pet-emoji {
+    font-size: 3.5rem;
+  }
+
+  .instructions {
+    font-size: 0.9rem;
+    max-width: 90%;
+  }
+
+  .pet-emoji {
+    font-size: 5rem;
+  }
+
+  .score-display {
+    flex-direction: column;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+  }
+
+  .score-value {
+    font-size: 1.3rem;
+  }
+
+  .time-limit-container {
+    width: 95%;
+    top: 90px;
+  }
+
+  .time-limit-text {
+    font-size: 0.8rem;
+  }
+
+  .gameover-title {
+    font-size: 1.5rem;
+  }
+
+  .new-record {
+    font-size: 1.2rem;
+  }
+
+  .btn {
+    padding: 0.7rem 1.5rem;
+    font-size: 0.9rem;
+  }
+}
