@@ -173,10 +173,16 @@ body {
   cursor: grab;
   user-select: none;
   transition: all 0.2s ease;
+  width: 260px;
+  height: 260px;
+  padding: 20px;
+  border-radius: 40px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
 .pet-emoji {
-  font-size: 10rem;
+  font-size: 8rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -462,8 +468,16 @@ body {
     font-size: 1rem;
   }
 
+  .pet {
+    width: 80vw;
+    max-width: 280px;
+    height: 80vw;
+    max-height: 280px;
+    padding: 20px;
+  }
+
   .pet-emoji {
-    font-size: 7rem;
+    font-size: 6.5rem;
   }
 
   .score-display {
